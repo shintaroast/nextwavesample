@@ -1,3 +1,14 @@
+// オープニング：初回だけ表示。2回目以降と「動きを減らす」設定では出さない
+(() => {
+  const op = document.getElementById('opening');
+  if (!op) return;
+  let seen = false;
+  try { seen = sessionStorage.getItem('nw-op') === '1'; sessionStorage.setItem('nw-op', '1'); } catch (e) {}
+  if (seen || matchMedia('(prefers-reduced-motion: reduce)').matches) { op.remove(); return; }
+  setTimeout(() => op.classList.add('is-done'), 1500);
+  setTimeout(() => op.remove(), 2500);
+})();
+
 {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const canHover = matchMedia('(hover:hover)');

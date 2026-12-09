@@ -56,9 +56,11 @@ h1,h2,h3{word-break:auto-phrase;text-wrap:balance}
 .drop a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;font-size:14px;transition:background .2s,color .2s}
 .drop a:hover{background:var(--bg);color:var(--blue)}
 .burger{display:none;margin-left:auto;width:48px;height:48px;position:relative}
-.burger i{position:absolute;left:12px;right:12px;height:1.5px;background:var(--navy);transition:.4s var(--ease)}
-.burger i:first-child{top:19px}.burger i:last-child{top:28px}
-.is-menu .burger i:first-child{top:23.5px;transform:rotate(30deg)}.is-menu .burger i:last-child{top:23.5px;transform:rotate(-30deg)}
+.burger i{position:absolute;left:12px;right:12px;top:calc(50% - .75px);height:1.5px;border-radius:1px;background:var(--navy);transition:translate .3s var(--ease) .15s,rotate .3s var(--ease)}
+.burger i:first-of-type{translate:0 -4.5px}.burger i:last-of-type{translate:0 4.5px}
+/* 開いたとき：2本を中心に重ねてから、ちょうど±45°に回す（×印） */
+.is-menu .burger i{transition:translate .3s var(--ease),rotate .35s var(--ease) .15s}
+.is-menu .burger i:first-of-type{translate:0 0;rotate:45deg}.is-menu .burger i:last-of-type{translate:0 0;rotate:-45deg}
 .spnav{position:fixed;inset:0;z-index:90;background:#fff;padding:120px 24px 40px;overflow:auto;opacity:0;visibility:hidden;transition:.4s var(--ease)}
 .is-menu .spnav{opacity:1;visibility:visible}
 .spnav li a{display:flex;align-items:center;min-height:60px;border-bottom:1px solid var(--line);font-size:17px;font-weight:500}
@@ -479,7 +481,8 @@ html:not(.js) .mv-fallback,.no-webgl .mv-fallback,.mv-media.no-gl .mv-fallback{d
 .stmt.is-anim{height:320svh;padding:0}
 .stmt.is-anim .stmt-pin{position:sticky;top:0;height:100svh;display:block;overflow:hidden}
 .stmt.is-anim .stmt-txt{position:absolute;left:50%;top:50%;width:100%;transform:translate(-50%,-50%)}
-.stmt.is-anim .stmt-photo{position:absolute;inset:14px;width:auto;aspect-ratio:auto;clip-path:inset(100% 34% 0% 34% round 24px);will-change:clip-path}
+.stmt.is-anim .stmt-photo{position:absolute;inset:14px;width:auto;aspect-ratio:auto;--ct:100;--cr:34;--cb:0;--cl:34;--cr-r:24;
+  clip-path:inset(calc(var(--ct)*1%) calc(var(--cr)*1%) calc(var(--cb)*1%) calc(var(--cl)*1%) round calc(var(--cr-r)*1px));will-change:clip-path}
 .stmt.is-anim .stmt-photo img{transform:scale(1.2);will-change:transform}
 .stmt.is-anim .stmt-cap{opacity:0}
 
@@ -521,3 +524,18 @@ html:not(.js) .mv-fallback,.no-webgl .mv-fallback,.mv-media.no-gl .mv-fallback{d
   .plan-spec{padding-top:14px;border-top:1px dashed rgba(255,255,255,.16)}
   .plan-spec div{grid-template-columns:7em 1fr}
 }
+
+/* オープニング：ロゴの4本の線が順に立ち上がり、幕が上がってMVが見える（初回のみ・約1.6秒） */
+.opening{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:var(--navy);color:#fff;
+  animation:opAuto 0s 4s forwards} /* JSが動かなくても4秒で必ず消える */
+html:not(.js) .opening,.op-seen .opening{display:none}
+.op-in{display:grid;justify-items:center;gap:22px}
+.op-mark{width:clamp(72px,8vw,104px);height:auto;overflow:hidden}
+.op-mark path{transform:translateY(110%);animation:opRise .9s var(--ease) forwards;animation-delay:calc(.15s + var(--i)*.09s)}
+.op-word{font:500 13px/1 var(--en);letter-spacing:.32em;opacity:0;transform:translateY(8px);animation:opFade .7s var(--ease) .6s forwards}
+.op-word b{font-weight:600}
+.opening.is-done{clip-path:inset(0 0 100% 0);transition:clip-path .9s cubic-bezier(.76,0,.24,1)}
+@keyframes opRise{to{transform:none}}
+@keyframes opFade{to{opacity:1;transform:none}}
+@keyframes opAuto{to{visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.opening{display:none}}

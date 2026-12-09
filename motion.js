@@ -43,9 +43,9 @@
       const tl = g.timeline({ scrollTrigger: { trigger: stmt, start: 'top top', end: 'bottom bottom', scrub: 0.6 } });
       tl.fromTo(chars, { color: '#c3ccdb' }, { color: NAVY, stagger: 0.04, duration: 0.4, ease: 'none' })
         .to({}, { duration: 0.6 })
-        .fromTo(photo, { clipPath: 'inset(100% 34% 0% 34% round 24px)' }, { clipPath: 'inset(64% 34% 4% 34% round 24px)', duration: 1, ease: 'none' })
+        .fromTo(photo, { '--ct': 100, '--cr': 34, '--cb': 0, '--cl': 34, '--cr-r': 24 }, { '--ct': 64, '--cb': 4, duration: 1, ease: 'none' })
         .to(txt, { yPercent: -95, duration: 1, ease: 'none' }, '<')
-        .to(photo, { clipPath: 'inset(0% 0% 0% 0% round 28px)', duration: 2, ease: 'power1.inOut' })
+        .to(photo, { '--ct': 0, '--cr': 0, '--cb': 0, '--cl': 0, '--cr-r': 28, duration: 2, ease: 'power1.inOut' })
         .to(photo.querySelector('img'), { scale: 1, duration: 2, ease: 'power1.inOut' }, '<')
         .to(txt, { autoAlpha: 0, yPercent: -160, duration: 1, ease: 'none' }, '<')
         .fromTo(photo.querySelector('.stmt-cap'), { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power2.out' })
